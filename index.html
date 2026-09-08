@@ -33,7 +33,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .header h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text)}
 .today-date{font-size:12px;color:var(--text3);margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:10px}
-.card-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:12px}
+.card-title{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:12px}
 .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px 8px}
 .kpi-label{font-size:10px;font-weight:500;color:var(--text3);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
@@ -83,7 +83,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .save-btn:active{opacity:.8}
 .btn{display:block;width:100%;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:12px;cursor:pointer;text-align:center;margin-top:8px}
 .btn-primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
-.info-box{background:var(--bg3);border-radius:var(--radius-sm);padding:12px;font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px;border-left:3px solid var(--accent)}
+.info-box{background:var(--bg3);border-radius:var(--radius-sm);padding:12px;font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
 .info-box strong{color:var(--text)}
 .traffic-item{display:flex;align-items:flex-start;gap:12px;padding:8px 12px;background:var(--bg3);border-radius:var(--radius-sm);font-size:13px;margin-bottom:4px}
 .traffic-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
@@ -109,7 +109,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .monitor-date{font-size:11px;color:var(--text3);margin-top:4px}
 .trend-up{color:var(--red)}.trend-down{color:var(--green)}
 .shop-category{margin-bottom:16px}
-.shop-category-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.shop-category-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px}
 .shop-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
 .shop-item:last-child{border-bottom:none}
 .shop-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px}
@@ -135,7 +135,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .ingredient-amount{color:var(--accent);font-weight:600;flex-shrink:0;margin-left:8px}
 .step-row{display:flex;gap:10px;padding:6px 0;font-size:13px;color:var(--text2);line-height:1.5}
 .step-num{color:var(--accent);font-weight:700;flex-shrink:0;width:20px}
-.recipe-tip{background:var(--bg);border-radius:var(--radius-sm);padding:10px;font-size:12px;color:var(--text3);margin-top:8px;border-left:2px solid var(--orange);line-height:1.5}
+.recipe-tip{background:var(--bg);border-radius:var(--radius-sm);padding:10px;font-size:12px;color:var(--text3);margin-top:8px;line-height:1.5}
 .recipe-filter-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .recipe-filter-tabs::-webkit-scrollbar{display:none}
 .rf-tab{flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 12px;cursor:pointer;transition:all .2s}
@@ -161,10 +161,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <div id="phase-card"></div>
 
   <div class="kpi-grid">
-    <div class="kpi"><div class="kpi-label">pH moču (ráno)</div><div class="kpi-value" id="kpi-ph" style="font-size:24px;font-weight:300">–</div><div class="kpi-status" id="kpi-ph-status">Cieľ: 6,5–7,0 (zelená: 6,0–7,0)</div></div>
+    <div class="kpi"><div class="kpi-label">pH moču (ráno)</div><div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-value" id="kpi-ph" style="font-size:24px;font-weight:300">–</div><span id="kpi-ph-trend"></span></div><div class="kpi-status" id="kpi-ph-status">Cieľ: 6,5–7,0 (zelená: 6,0–7,0)</div></div>
     <div class="kpi"><div class="kpi-label" style="color:var(--teal)">Voda dnes</div><div class="kpi-value" id="kpi-water" style="color:var(--teal)">0<span class="kpi-unit">dl</span></div><div class="kpi-status" id="kpi-water-status">Cieľ: 35 dl</div></div>
-    <div class="kpi"><div class="kpi-label">Váha</div><div class="kpi-value" id="kpi-weight" style="font-size:24px;font-weight:300">–<span class="kpi-unit">kg</span></div><div class="kpi-status" id="kpi-weight-status">Cieľ: –10,4 kg</div></div>
-    <div class="kpi"><div class="kpi-label">Kys. močová</div><div class="kpi-value" id="kpi-km" style="font-size:24px;font-weight:300">–</div><div class="kpi-status" id="kpi-km-status">Cieľ: 210–450 μmol/l</div></div>
+    <div class="kpi"><div class="kpi-label">Váha</div><div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-value" id="kpi-weight" style="font-size:24px;font-weight:300">–<span class="kpi-unit">kg</span></div><span id="kpi-weight-trend"></span></div><div class="kpi-status" id="kpi-weight-status">Cieľ: –10,4 kg</div></div>
+    <div class="kpi"><div class="kpi-label">Kys. močová</div><div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-value" id="kpi-km" style="font-size:24px;font-weight:300">–</div><span id="kpi-km-trend"></span></div><div class="kpi-status" id="kpi-km-status">Cieľ: 210–450 μmol/l</div></div>
   </div>
 
 
@@ -217,15 +217,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="card-title">📋 Protokol štandardizácie merania</div>
     <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Trendy sú dôležitejšie ako izolované hodnoty. Porovnateľné výsledky dostaneš len za rovnakých podmienok.</div>
     <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--teal)">
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
         <strong style="color:var(--text)">🧪 pH moču</strong><br>
         <span style="color:var(--text2)">Vždy z <strong>prvého ranného moču</strong>. Vzorkovnica sa nesmie dotýkať pokožky. Odber zo stredného prúdu. pH metrom merať pri teplote moču ~25°C (kalibrovaný na 25°C!). PO–PI prúžkom, SO+NE pH metrom.</span>
       </div>
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--blue)">
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
         <strong style="color:var(--text)">⚖️ Váha</strong><br>
         <span style="color:var(--text2)">Každé ráno po vstávaní — po toalete, pred jedlom, pred pitím. Vždy rovnaká váha, rovnaké miesto.</span>
       </div>
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--orange)">
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
         <strong style="color:var(--text)">🩺 Krvný tlak</strong><br>
         <span style="color:var(--text2)">Vždy v rovnakom čase. <strong>5 minút pokoja v sede</strong> pred meraním. Manžeta v úrovni srdca. Pred kofeínom, pred jedlom.</span>
       </div>
@@ -475,16 +475,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="card-title">🌿 Motivačný manifest — 120 dní k novej rovnováhe</div>
     <div style="font-size:13px;color:var(--text2);line-height:1.7">
       <p style="margin-bottom:10px">Tento plán nie je ďalšou povinnosťou v tvojom kalendári, ale strategickou investíciou do tvojho najdôležitejšieho aktíva — tvojho tela. Priorita je <strong style="color:var(--accent)">pokoj, čistota a regenerácia</strong>.</p>
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--teal)">
-        <div style="font-weight:600;color:var(--teal);margin-bottom:4px">Sila parasympatika — tvoj vnútorný lekár</div>
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px">
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">Sila parasympatika — tvoj vnútorný lekár</div>
         <div style="font-size:12px">Telo sa nevie opravovať v režime „bojuj alebo uteč". Vôňa kadidla a červeného pomaranča v emulziách sú biochemické kľúče, ktoré cez čuch hovoria nervovej sústave: <em>„Je bezpečné uvoľniť sa."</em> Každý hlboký nádych pod infralampou mechanicky uvoľňuje driekový plexus a zmäkčuje jazvy po pruhu.</div>
       </div>
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--blue)">
-        <div style="font-weight:600;color:var(--blue);margin-bottom:4px">Pravidlo 80/20</div>
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px">
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">Pravidlo 80/20</div>
         <div style="font-size:12px">Aj keď tvoj pracovný deň nebude dokonalý, anatomický vankúš a nočná emulzia Fasciálny architekt urobia 20 % kritickej práce za teba kým spíš.</div>
       </div>
-      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--orange)">
-        <div style="font-weight:600;color:var(--orange);margin-bottom:4px">Fáza čistenia — stavba na čistom základe</div>
+      <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px">
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">Fáza čistenia — stavba na čistom základe</div>
         <div style="font-size:12px">Každým pohárom vody s citrónom a každým nastriekaním spreju LEG FLOW hasíš biochemický požiar a pripravuješ priestor pre nový kolagén. Máš 60 kg vynikajúcich svalov — tých 10,4 kg je len dočasná záťaž pre geneticky citlivé obličky.</div>
       </div>
       <div style="background:var(--green-bg);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--green2)">
@@ -803,15 +803,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="card">
       <div class="card-title">🧠 Synergie — prečo to funguje spolu</div>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text2)">
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--teal)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
           <strong style="color:var(--text)">Psoas → Piriformis (zadný reťazec)</strong><br>
           Skrátený psoas ťahá driekové stavce dopredu → piriformis sa extrémne napína → utláča ischiatický nerv. Preto treba uvoľňovať oba.
         </div>
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--orange)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
           <strong style="color:var(--text)">Krk C3–C5 → Bránica → Psoas</strong><br>
           Bránicový nerv (n. phrenicus) začína v C3–C5. Stuhnutý krk = bránica v kŕči = psoas sa nikdy neuvoľní. Preto anatomický vankúš + Anti-stres na krk.
         </div>
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--red)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
           <strong style="color:var(--text)">Ľavá slabina (jazva po pruhu)</strong><br>
           Jazvovité tkanivo ťahá psoas → drieková os je skrútená → pravá noha je chladnejšia (35,8°C vs 36,4°C). Preto LEG FLOW na pravú nohu + Anti-stres na jazvu každý deň.
         </div>
@@ -843,21 +843,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="card">
       <div class="card-title">❄️ Zimná prevencia (október–marec) — počas užívania Candida Cleans/Support</div>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border-left:3px solid var(--blue)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
           <div style="font-weight:600;color:var(--text);margin-bottom:4px">Vnútorne — Candida Cleans alebo Candida Support</div>
           <div style="color:var(--text2)">1 tableta denne s jedlom. 1 balenie = 180 tabliet. Rieši pokožku aj trávenie.</div>
         </div>
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border-left:3px solid var(--teal)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
           <div style="font-weight:600;color:var(--text);margin-bottom:6px">🥈 Biohack 1 — Silver Gel (Koloidné striebro)</div>
           <div style="color:var(--text2)">Ideálne Coral Club alebo FUTU Natura. Priamo indikovaný na liečbu psoriázy a ekzémov. Dezinfikuje pokožku a zabraňuje kvasinkám množiť sa vo fľakoch.<br>
           <strong>Použitie:</strong> cez deň — aj na vlasatú časť pokožky (hlava, brada, fúzy).<br>
-          <span style="color:var(--orange);font-size:11px">Alternatíva/náhrada Fungicidínu</span></div>
+          <span style="color:var(--text3);font-size:11px">Alternatíva/náhrada Fungicidínu</span></div>
         </div>
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border-left:3px solid var(--green)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
           <div style="font-weight:600;color:var(--text);margin-bottom:6px">🦅 Biohack 2 — Emu Oil with Tea Tree Oil</div>
           <div style="color:var(--text2)">Čajovníkový olej = extrémne silné baktericídne a antivírusové účinky. Emu olej neupcháva póry a znižuje svrbenie.<br>
           <strong>Použitie:</strong> po sprche alebo pri pocite suchej pokožky — ráno na tvár, bradu, fúzy.<br>
-          <span style="color:var(--green);font-size:11px">Zimná náhrada Solarisu a/alebo BIOMINERAL krému. Alternatíva Bepantenu.</span></div>
+          <span style="color:var(--text3);font-size:11px">Zimná náhrada Solarisu a/alebo BIOMINERAL krému. Alternatíva Bepantenu.</span></div>
         </div>
       </div>
     </div>
@@ -910,11 +910,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="card">
       <div class="card-title">🧠 Prečo sa to deje</div>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text2)">
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--orange)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
           <strong style="color:var(--text)">Sebopsoriáza = Seborrhea + Psoriáza</strong><br>
           Tieto dve diagnózy sa u teba pravdepodobne prekrývajú. Koža nadmerne produkuje maz, kvasinky Malassezia sa na ňom kŕmia a spúšťajú imunitnú reakciu.
         </div>
-        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px;border-left:3px solid var(--teal)">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:10px">
           <strong style="color:var(--text)">Graphites CH15 — sezónna prevencia</strong><br>
           Júl–august: 5 globúl každý 2. deň. Stabilizátor kožnej bariéry pred letom. V harmonograme automaticky zobrazený len v správnom období.
         </div>
@@ -1439,7 +1439,7 @@ function renderTeaRotation(){
             <div><div style="color:var(--text);font-weight:500">${h.n}</div><div style="color:var(--text3);font-size:11px">${h.r}</div></div>
           </div>`).join('')}
         ${group.warning?`<div class="alert alert-red" style="margin-top:10px;margin-bottom:0">${group.warning}</div>`:''}
-        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px;margin-top:10px;font-size:12px;color:var(--text2);border-left:2px solid var(--orange)">
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px;margin-top:10px;font-size:12px;color:var(--text2)">
           <strong style="color:var(--text)">Príprava:</strong> ${group.howto}
         </div>
       `}
@@ -1593,6 +1593,13 @@ function cupDisplayText(item){
   return tw+(rest?' '+rest:'');
 }
 
+function getDaySection(mins){
+  if(mins<9*60+30)return 'Ráno';
+  if(mins<12*60)return 'Doobeda';
+  if(mins<17*60)return 'Popoludnie';
+  return 'Večer';
+}
+
 function renderDailyChecklist(){
   const t=td();if(!t.day)t.day={};
   const todayIsWeekend=(new Date().getDay()===0||new Date().getDay()===6);
@@ -1600,23 +1607,55 @@ function renderDailyChecklist(){
   const now=new Date();
   const currentMinutes=now.getHours()*60+now.getMinutes();
 
-  // Zobraziť celkové pohárové skóre
-  let totalCups=0,doneCups=0;
+  // Predpočet viditeľných položiek dnes (rovnaké podmienky ako hlavný cyklus nižšie)
+  const visible=[];
   DAILY_PLAN.forEach((item,i)=>{
     if(item.weekdayOnly&&todayIsWeekend)return;
     if(item.weekendOnly&&!todayIsWeekend)return;
-    if(item.cup){totalCups++;if(t.day[i])doneCups++;}
+    if(item.lockUntilPH && (t.ph||0) < item.lockUntilPH) return;
+    if(item.lockUntilKmBelow && getLastKm() >= item.lockUntilKmBelow) return;
+    if(item.everyOtherDay && st.phaseStart){
+      const start=new Date(st.phaseStart);
+      const today2=new Date();today2.setHours(0,0,0,0);start.setHours(0,0,0,0);
+      const daysSinceStart=Math.round((today2-start)/(1000*60*60*24));
+      if(daysSinceStart%2!==0) return;
+    }
+    visible.push(i);
   });
-  const cupSummary=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:10px 12px;background:var(--bg3);border-radius:var(--radius-sm)">
-    <span style="font-size:16px">💧</span>
-    <div style="flex:1">
-      <div style="font-size:12px;font-weight:600;color:var(--teal)">Poháre dnes: ${doneCups} / ${totalCups}</div>
+  const totalAll=visible.length;
+  const doneAll=visible.filter(i=>t.day[i]).length;
+  const totalCups=visible.filter(i=>DAILY_PLAN[i].cup).length;
+  const doneCups=visible.filter(i=>DAILY_PLAN[i].cup&&t.day[i]).length;
+
+  // Súčty za jednotlivé sekcie (Ráno/Doobeda/...) — na zobrazenie počtu pri zbalenej sekcii
+  const sectionStats={};
+  visible.forEach(i=>{
+    const [h,m]=DAILY_PLAN[i].time.split(':').map(Number);
+    const sec=getDaySection(h*60+m);
+    if(!sectionStats[sec])sectionStats[sec]={total:0,done:0};
+    sectionStats[sec].total++;
+    if(t.day[i])sectionStats[sec].done++;
+  });
+
+  const ringR=24,ringC=Math.round(2*Math.PI*ringR);
+  const ringOffset=Math.round(ringC*(1-(totalAll?doneAll/totalAll:0)));
+  const cupSummary=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:12px;background:var(--bg3);border-radius:var(--radius-sm)">
+    <div style="position:relative;width:52px;height:52px;flex-shrink:0">
+      <svg width="52" height="52" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="${ringR}" fill="none" stroke="var(--border)" stroke-width="5"/>
+        <circle cx="28" cy="28" r="${ringR}" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${ringC}" stroke-dashoffset="${ringOffset}" transform="rotate(-90 28 28)"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text)">${doneAll}/${totalAll}</div>
     </div>
-    <div style="font-size:18px;font-weight:300;color:var(--teal)">${(t.water||0).toFixed(1)} dl</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600;color:var(--text)">Dnešný plán</div>
+      <div style="font-size:12px;color:var(--text2)">💧 ${(t.water||0).toFixed(1)} dl · 🥛 poháre ${doneCups}/${totalCups}</div>
+    </div>
   </div>`;
 
   let html=cupSummary;
   let currentIdAssigned=false;
+  let lastSection=null;
   DAILY_PLAN.forEach((item,i)=>{
     if(item.weekdayOnly && todayIsWeekend) return;
     if(item.weekendOnly && !todayIsWeekend) return;
@@ -1634,42 +1673,50 @@ function renderDailyChecklist(){
     const checked=t.day[i]||false;
     const [h,m]=item.time.split(':').map(Number);
     const itemMinutes=h*60+m;
+    const section=getDaySection(itemMinutes);
+    if(section!==lastSection){
+      if(lastSection)html+='</div>';
+      const stats=sectionStats[section]||{total:0,done:0};
+      const isCollapsed=!!collapsedSections[section];
+      html+=`<div onclick="toggleSection('${section}')" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:${lastSection?'18px':'2px'} 0 6px;padding:2px 0">
+        <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">${section}</span>
+        <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">${stats.done}/${stats.total} <span style="display:inline-block;transition:transform .2s;transform:rotate(${isCollapsed?'-90deg':'0deg'})">⌄</span></span>
+      </div>
+      <div id="section-body-${section}" style="display:${isCollapsed?'none':'block'}">`;
+      lastSection=section;
+    }
     const isCurrent=Math.abs(itemMinutes-currentMinutes)<=30;
     const markCurrent=isCurrent&&!currentIdAssigned;
     if(markCurrent)currentIdAssigned=true;
     // Cez víkend nie si v práci — položky bez weekdayOnly, ktoré počas týždňa idú v práci, sú cez víkend doma
     const effTag=(todayIsWeekend && item.tag==='praca' && !item.weekdayOnly)?'dom':item.tag;
-    const tagColor=effTag==='praca'?'var(--orange)':'var(--teal)';
-    const massageBtn=item.massageInfo?`<button onclick="event.stopPropagation();showScreen('telo',document.querySelectorAll('.nav-btn')[5]);setTeloTab('masaz')" style="background:none;border:1px solid var(--border);border-radius:6px;color:var(--teal);font-size:11px;padding:3px 8px;cursor:pointer;margin-top:4px;display:inline-block">ℹ️ Postup → Telo</button>`:'';
     const tagLabel=effTag==='praca'?'🏢':'🏠';
+    const massageBtn=item.massageInfo?`<button onclick="event.stopPropagation();showScreen('telo',document.querySelectorAll('.nav-btn')[5]);setTeloTab('masaz')" style="background:none;border:1px solid var(--border);border-radius:6px;color:var(--teal);font-size:11px;padding:3px 8px;cursor:pointer;margin-top:4px;display:inline-block">ℹ️ Postup → Telo</button>`:'';
 
-    // Pohárový badge
-    const cupColor=item.waterType?WATER_COLORS[item.waterType]:'var(--teal)';
-    const cupBadge=item.cup?`<span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;background:${checked?'rgba(74,222,128,.15)':'rgba(45,212,191,.12)'};color:${checked?'var(--green)':cupColor};border:1px solid ${checked?'var(--green)':cupColor};flex-shrink:0">🥛 ${item.cup}. pohár · ${item.dl}dl</span>`:'';
     const massageBadge=item.massageType?`<span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(251,146,60,.12);color:var(--orange);border:1px solid rgba(251,146,60,.3);flex-shrink:0">🧴 Mesiac ${getMassageMonth()}</span>`:'';
 
     // Sub text — vodovod/NONA má popis priamo v sub poli
     let subText=item.massageType?getMassageSub(item.massageType):item.teaType?getTeaSub():(item.sub||'');
 
     html+=checked?`<div id="${markCurrent?'daily-item-current':''}" onclick="toggleDayItem(${i})" style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);cursor:pointer;opacity:0.55">
-      <div style="width:18px;height:18px;border-radius:6px;border:2px solid var(--green);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--green)">
-        <span style="color:#000;font-size:11px;font-weight:700">✓</span>
+      <div style="width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center">
+        <span style="color:var(--green);font-size:16px;font-weight:700">✓</span>
       </div>
       <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden">
         <span style="color:var(--text3);font-weight:400;font-size:11px;flex-shrink:0">${item.time}</span>
         <span style="font-size:11px;flex-shrink:0">${item.icon}</span>
         <span style="font-size:13px;color:var(--text3);text-decoration:line-through;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.cup?`${item.cup}. pohár — ${cupDisplayText(item)}`:item.label}</span>
       </div>
-    </div>`:`<div id="${markCurrent?'daily-item-current':''}" onclick="toggleDayItem(${i})" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;${item.highlight?'background:rgba(74,222,128,0.05);margin:0 -16px;padding:10px 16px;':''}">
-      <div style="width:22px;height:22px;border-radius:6px;border:2px solid ${isCurrent?'var(--accent)':'var(--border)'};flex-shrink:0;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:1px"></div>
+    </div>`:`<div id="${markCurrent?'daily-item-current':''}" onclick="toggleDayItem(${i})" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;${(item.highlight||isCurrent)?'background:rgba(74,222,128,0.06);margin:0 -16px;padding:10px 16px;':''}">
+      <div style="width:22px;height:22px;border-radius:50%;border:2px solid ${isCurrent?'var(--accent)':'var(--border)'};flex-shrink:0;display:flex;align-items:center;justify-content:center;background:transparent;margin-top:1px"></div>
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span style="color:${isCurrent?'var(--accent)':'var(--text3)'};font-weight:400;font-size:12px;flex-shrink:0;min-width:38px">${item.time}</span>
           <span style="font-size:11px">${item.icon}</span>
-          <span style="font-size:14px;font-weight:${isCurrent?600:400};color:${item.highlight?'var(--accent)':item.cup?cupColor:'var(--text)'}">
+          <span style="font-size:14px;font-weight:${isCurrent?600:400};color:${(item.highlight||isCurrent)?'var(--accent)':'var(--text)'}">
             ${item.cup?`🥛 ${item.cup}. pohár · ${item.dl}dl — ${cupDisplayText(item)}`:item.label}
           </span>
-          <span style="font-size:10px;color:${tagColor};flex-shrink:0">${tagLabel}</span>
+          <span style="font-size:10px;color:var(--text3);flex-shrink:0">${tagLabel}</span>
           ${massageBadge}
         </div>
         ${subText?`<div style="font-size:12px;color:var(--text2);margin-top:2px">${subText}</div>`:''}
@@ -1678,7 +1725,14 @@ function renderDailyChecklist(){
       </div>
     </div>`;
   });
+  if(lastSection)html+='</div>';
   c.innerHTML=html;
+}
+
+let collapsedSections={};
+function toggleSection(name){
+  collapsedSections[name]=!collapsedSections[name];
+  renderDailyChecklist();
 }
 
 function toggleDayItem(i){
@@ -2536,8 +2590,13 @@ function calcWeightPrediction(weights){
   return {goalDate, daysRemaining, weeklyLoss, targetWeight};
 }
 
+// Teplý prázdny stav pre grafy bez dát — "čaká sa", nie "chýba/chyba"
+function emptyChartState(text){
+  return `<div style="text-align:center;padding:18px 0"><div style="font-size:20px;margin-bottom:6px;opacity:.45">⏳</div><div style="color:var(--text3);font-size:12px">${text}</div></div>`;
+}
+
 function makeSvgChart(data, targetMin, targetMax, color, unit, invertGood){
-  if(!data||data.length<2) return '<div style="color:var(--text3);font-size:12px;padding:20px 0;text-align:center">Zatiaľ málo dát — zadaj aspoň 2 merania</div>';
+  if(!data||data.length<2) return emptyChartState('Čaká sa na aspoň 2 merania pre graf');
   const reduced=thinData(data);
   const W=300, H=80, PL=8, PR=8, PT=8, PB=8;
   const vals=reduced.map(d=>d.v);
@@ -2599,7 +2658,7 @@ function renderMonitorHistory(){
     <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px">📉 Váha (cieľ –10,4 kg)</div>
     ${startBadge}
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
-      ${weights.length?makeSvgChart(weights,null,null,'var(--teal)','kg',true):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:16px 0">Zatiaľ žiadne dáta</div>'}
+      ${weights.length?makeSvgChart(weights,null,null,'var(--teal)','kg',true):emptyChartState('Čaká sa na prvé meranie')}
     </div>
     ${pred?`
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-top:8px">
@@ -2632,7 +2691,7 @@ function renderMonitorHistory(){
     <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px">🧪 pH moču — zelená zóna: 6,0–7,0 ${phZone}</div>
     ${phAlert}
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
-      ${phs.length?makeSvgChart(phs,6.0,7.0,'var(--green)','pH',false):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:16px 0">Zatiaľ žiadne dáta — zadaj pH v sekcii Voda & pH</div>'}
+      ${phs.length?makeSvgChart(phs,6.0,7.0,'var(--green)','pH',false):emptyChartState('Čaká sa na prvý zápis pH nižšie')}
     </div>
     <div style="font-size:11px;color:var(--text3);margin-top:6px;padding:0 4px">Zelená zóna: 6,0–7,0 · Cieľ: 6,5–7,0 · Nad 7,0 po 5 dňoch = zastav alkalizáciu (vynechaj zázvrovú vodu) · Pod 6,0 = pridaj citrón do Rajca · Pod 5,5 = vysaď kurací kolagén II</div>
   </div>`;
@@ -2644,7 +2703,7 @@ function renderMonitorHistory(){
     <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px">🔬 Kyselina močová — zelená zóna: 210–450 <span style="text-transform:none">μmol/l</span> (ideál ~300)</div>
     ${kmAlert}
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
-      ${kms.length?makeSvgChart(kms,210,450,'var(--orange)','μmol/l',true):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:16px 0">Zatiaľ žiadne dáta (štart: 518)</div>'}
+      ${kms.length?makeSvgChart(kms,210,450,'var(--orange)','μmol/l',true):emptyChartState('Čaká sa na prvé meranie · štart 518')}
     </div>
     <div style="font-size:11px;color:var(--text3);margin-top:6px;padding:0 4px">Zelená zóna: 210–450 · Ideál: ~300 · Pod 210 = pridaj bielkoviny/tmavú čokoládu</div>
   </div>`;
@@ -2661,7 +2720,7 @@ hdLastVal===1.020?'<div class="alert alert-green" style="margin-bottom:8px">✅ 
     <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px">💧 Hustota moču ${hdZone}</div>
     ${hdAlert}
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
-      ${hds.length?makeSvgChart(hds,1.015,1.025,'var(--teal)','g/ml',true):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:16px 0">Zatiaľ žiadne dáta (meria mama každé 2 týždne)</div>'}
+      ${hds.length?makeSvgChart(hds,1.015,1.025,'var(--teal)','g/ml',true):emptyChartState('Čaká sa na meranie · mama meria každé 2 týždne')}
     </div>
     <div style="font-size:11px;color:var(--text3);margin-top:6px;padding:0 4px">Optimum: 1,020 · Zelená zóna: 1,015–1,025 · Nad 1,025 = piješ málo · Pod 1,015 = možná nadmerná hydratácia</div>
   </div>`;
@@ -2685,7 +2744,7 @@ hdLastVal===1.020?'<div class="alert alert-green" style="margin-bottom:8px">✅ 
     ${bpAlert}
     <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:6px">
       <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Horný (systolický)</div>
-      ${bpSys.length?makeSvgChart(bpSys,100,130,'var(--red)','mmHg',true):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:8px 0">Zatiaľ žiadne dáta</div>'}
+      ${bpSys.length?makeSvgChart(bpSys,100,130,'var(--red)','mmHg',true):emptyChartState('Čaká sa na prvé meranie')}
     </div>
     ${bpDia.length?`<div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px">
       <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Dolný (diastolický)</div>
@@ -2695,6 +2754,34 @@ hdLastVal===1.020?'<div class="alert alert-green" style="margin-bottom:8px">✅ 
   </div>`;
 
   c.innerHTML=h;
+}
+
+// Mini-graf posledných meraní — ukáže smer bez nutnosti čítať históriu
+function sparkline(values){
+  const w=40,h=14;
+  if(!values||values.length<2)return '';
+  const min=Math.min(...values),max=Math.max(...values);
+  const range=max-min||1;
+  const pts=values.map((v,i)=>{
+    const x=(i/(values.length-1))*w;
+    const y=h-((v-min)/range)*h;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const lastY=h-((values[values.length-1]-min)/range)*h;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible;vertical-align:middle;flex-shrink:0"><polyline points="${pts}" fill="none" stroke="var(--text3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w}" cy="${lastY}" r="2" fill="var(--text2)"/></svg>`;
+}
+function trendArrow(values,higherIsBetter){
+  if(!values||values.length<2)return '';
+  const last=values[values.length-1],prev=values[values.length-2];
+  if(last===prev)return '<span style="color:var(--text3);font-size:13px">→</span>';
+  const up=last>prev;
+  const good=higherIsBetter?up:!up;
+  const color=good?'var(--green)':'var(--orange)';
+  return `<span style="color:${color};font-size:13px;font-weight:700">${up?'↑':'↓'}</span>`;
+}
+function trendHTML(values,higherIsBetter){
+  if(!values||values.length<2)return '';
+  return `<span style="display:inline-flex;align-items:center;gap:3px">${trendArrow(values,higherIsBetter)}${sparkline(values)}</span>`;
 }
 
 function updateKPIs(){
@@ -2713,8 +2800,13 @@ function updateKPIs(){
     else{ps.textContent='❌ Kriticky nízke!';ps.className='kpi-status bad';}
     updatePhUI(ph);
   }
+  const phHist=(st.phHistory||[]).slice(-6).map(x=>x.v);
+  const phTrendEl=document.getElementById('kpi-ph-trend');
+  if(phTrendEl)phTrendEl.innerHTML=trendHTML(phHist,true);
   const wts=st.weight||[];
   if(wts.length)document.getElementById('kpi-weight').innerHTML=wts[wts.length-1].v+'<span class="kpi-unit"> kg</span>';
+  const weightTrendEl=document.getElementById('kpi-weight-trend');
+  if(weightTrendEl)weightTrendEl.innerHTML=trendHTML(wts.slice(-6).map(x=>x.v),false);
   const kms=st.km||[];
   if(kms.length){
     const last=kms[kms.length-1].v;
@@ -2726,6 +2818,8 @@ function updateKPIs(){
     else if(last<518){ks.textContent='📉 Klesá (−'+(518-last)+')';ks.className='kpi-status warn';}
     else{ks.textContent='Cieľ: 210–450 μmol/l';ks.className='kpi-status bad';}
   }
+  const kmTrendEl=document.getElementById('kpi-km-trend');
+  if(kmTrendEl)kmTrendEl.innerHTML=trendHTML(kms.slice(-6).map(x=>x.v),false);
   updateWaterUI();
 }
 
