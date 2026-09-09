@@ -286,12 +286,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <div class="card">
     <div class="card-title">🚦 Semafor potravín</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 10px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="font-size:11px;color:var(--text3)">Legenda:</span> <span class="traffic-badge warn">⚠️ HIT</span><span style="font-size:11px;color:var(--text3)"> sleduj histamín</span> <span class="traffic-badge hit">⚗️ HIT</span><span style="font-size:11px;color:var(--text3)"> histamín SIGHI 3</span> <span class="traffic-badge dao">🚫 DAO</span><span style="font-size:11px;color:var(--text3)"> blokátor DAO enzýmu</span></div>
-    <div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:6px"><span>🟢</span><span>ZELENÁ – jedz slobodne</span></div>
-    <div id="traffic-green"></div>
-    <div style="font-size:12px;color:var(--orange);font-weight:600;margin:12px 0 6px;display:flex;align-items:center;gap:6px"><span>🟡</span><span>ORANŽOVÁ – s mierou</span></div>
-    <div id="traffic-orange"></div>
-    <div style="font-size:12px;color:var(--red);font-weight:600;margin:12px 0 6px;display:flex;align-items:center;gap:6px"><span>🔴</span><span>ČERVENÁ – stopka</span></div>
-    <div id="traffic-red"></div>
+    <div onclick="toggleTraffic('green')" style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <span style="display:flex;align-items:center;gap:6px"><span>🟢</span><span>ZELENÁ – jedz slobodne</span></span>
+      <span id="traffic-count-green" style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px"></span>
+    </div>
+    <div id="traffic-green-body"><div id="traffic-green"></div></div>
+    <div onclick="toggleTraffic('orange')" style="font-size:12px;color:var(--orange);font-weight:600;margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <span style="display:flex;align-items:center;gap:6px"><span>🟡</span><span>ORANŽOVÁ – s mierou</span></span>
+      <span id="traffic-count-orange" style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px"></span>
+    </div>
+    <div id="traffic-orange-body"><div id="traffic-orange"></div></div>
+    <div onclick="toggleTraffic('red')" style="font-size:12px;color:var(--red);font-weight:600;margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <span style="display:flex;align-items:center;gap:6px"><span>🔴</span><span>ČERVENÁ – stopka</span></span>
+      <span id="traffic-count-red" style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px"></span>
+    </div>
+    <div id="traffic-red-body"><div id="traffic-red"></div></div>
   </div>
 </div>
 
@@ -2398,6 +2407,45 @@ function renderMeals(){
   const totalS=+((m.bsachar||0)+(m.lsachar||0)+(m.dsachar||0)).toFixed(1);
   const totalT=+((m.btuky||0)+(m.ltuky||0)+(m.dtuky||0)).toFixed(1);
   const kcalOk=totalKcal>=1900&&totalKcal<=2350;
+
+  const bBlock=t.meals.b?`<div onclick="toggleMeal('b')" style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;opacity:.55">
+      <span style="color:var(--green);font-size:16px;font-weight:700;flex-shrink:0">✓</span>
+      <span style="font-size:13px;color:var(--text3);text-decoration:line-through">🌅 Raňajky${m.bkcal?` · ~${m.bkcal} kcal`:''}</span>
+    </div>`:`<div class="meal-time"><span>🌅 Raňajky (09:30 — v práci)</span>${m.bkcal?`<span class="meal-kcal">~${m.bkcal} kcal</span>`:''}</div>
+    <div class="meal-content">${m.b}</div>
+    ${makraRow(m.bkcal,m.bbielk,m.bsachar,m.btuky)}
+    ${m.bw?`<div class="meal-why">💡 ${m.bw}</div>`:''}
+    ${m.brid?`<button class="recipe-link" onclick="openRecipe('${m.brid}')">📋 Zobraziť recept →</button>`:''}
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
+      <input type="checkbox" onchange="toggleMeal('b')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
+    </label>`;
+
+  const lBlock=t.meals.l?`<div onclick="toggleMeal('l')" style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;opacity:.55">
+      <span style="color:var(--green);font-size:16px;font-weight:700;flex-shrink:0">✓</span>
+      <span style="font-size:13px;color:var(--text3);text-decoration:line-through">☀️ Obed${m.lkcal?` · ~${m.lkcal} kcal`:''}</span>
+    </div>`:`<div class="meal-time"><span>${isWeekend?'☀️ Obed (11:30 — doma)':'☀️ Obed (11:30 — jedáleň)'}</span>${m.lkcal?`<span class="meal-kcal">~${m.lkcal} kcal</span>`:''}</div>
+    <div class="meal-content"><strong>${isWeekend?'Priprav doma:':'Hľadaj v jedálni:'}</strong> ${m.l}</div>
+    ${makraRow(m.lkcal,m.lbielk,m.lsachar,m.ltuky)}
+    ${m.lw?`<div class="meal-why">💡 ${m.lw}</div>`:''}
+    ${m.lrid?`<button class="recipe-link" onclick="openRecipe('${m.lrid}')">📋 Zobraziť recept →</button>`:''}
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
+      <input type="checkbox" onchange="toggleMeal('l')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
+    </label>`;
+
+  const dBlock=t.meals.d?`<div onclick="toggleMeal('d')" style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;opacity:.55">
+      <span style="color:var(--green);font-size:16px;font-weight:700;flex-shrink:0">✓</span>
+      <span style="font-size:13px;color:var(--text3);text-decoration:line-through">🌙 Večera${m.dkcal?` · ~${m.dkcal} kcal`:''}</span>
+    </div>`:`<div class="meal-time"><span>🌙 Večera (17:30 — doma)</span>${m.dkcal?`<span class="meal-kcal">~${m.dkcal} kcal</span>`:''}</div>
+    <div class="meal-content">${m.d}</div>
+    ${makraRow(m.dkcal,m.dbielk,m.dsachar,m.dtuky)}
+    ${m.dw?`<div class="meal-why">💡 ${m.dw}</div>`:''}
+    ${m.drid?`<button class="recipe-link" onclick="openRecipe('${m.drid}')">📋 Zobraziť recept →</button>`:''}
+    ${m.drid2?`<button class="recipe-link" onclick="openRecipe('${m.drid2}')">📋 Zobraziť recept 2 →</button>`:''}
+    ${m.drid3?`<button class="recipe-link" onclick="openRecipe('${m.drid3}')">📋 Zobraziť recept 3 →</button>`:''}
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
+      <input type="checkbox" onchange="toggleMeal('d')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
+    </label>`;
+
   document.getElementById('meal-content').innerHTML=`
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
@@ -2409,38 +2457,15 @@ function renderMeals(){
         <span>🌾 S: <strong style="color:var(--text2)">${totalS}g</strong></span>
         <span>🥑 T: <strong style="color:var(--text2)">${totalT}g</strong></span>
       </div>
-      <div class="meal-time"><span>🌅 Raňajky (09:30 — v práci)</span>${m.bkcal?`<span class="meal-kcal">~${m.bkcal} kcal</span>`:''}</div>
-      <div class="meal-content">${m.b}</div>
-      ${makraRow(m.bkcal,m.bbielk,m.bsachar,m.btuky)}
-      ${m.bw?`<div class="meal-why">💡 ${m.bw}</div>`:''}
-      ${m.brid?`<button class="recipe-link" onclick="openRecipe('${m.brid}')">📋 Zobraziť recept →</button>`:''}
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
-        <input type="checkbox" ${t.meals.b?'checked':''} onchange="toggleMeal('b')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
-      </label>
+      ${bBlock}
       <div class="section-div"></div>
-      <div class="meal-time"><span>${isWeekend?'☀️ Obed (11:30 — doma)':'☀️ Obed (11:30 — jedáleň)'}</span>${m.lkcal?`<span class="meal-kcal">~${m.lkcal} kcal</span>`:''}</div>
-      <div class="meal-content"><strong>${isWeekend?'Priprav doma:':'Hľadaj v jedálni:'}</strong> ${m.l}</div>
-      ${makraRow(m.lkcal,m.lbielk,m.lsachar,m.ltuky)}
-      ${m.lw?`<div class="meal-why">💡 ${m.lw}</div>`:''}
-      ${m.lrid?`<button class="recipe-link" onclick="openRecipe('${m.lrid}')">📋 Zobraziť recept →</button>`:''}
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
-        <input type="checkbox" ${t.meals.l?'checked':''} onchange="toggleMeal('l')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
-      </label>
+      ${lBlock}
       <div class="section-div"></div>
-      <div class="meal-time"><span>🌙 Večera (17:30 — doma)</span>${m.dkcal?`<span class="meal-kcal">~${m.dkcal} kcal</span>`:''}</div>
-      <div class="meal-content">${m.d}</div>
-      ${makraRow(m.dkcal,m.dbielk,m.dsachar,m.dtuky)}
-      ${m.dw?`<div class="meal-why">💡 ${m.dw}</div>`:''}
-      ${m.drid?`<button class="recipe-link" onclick="openRecipe('${m.drid}')">📋 Zobraziť recept →</button>`:''}
-      ${m.drid2?`<button class="recipe-link" onclick="openRecipe('${m.drid2}')">📋 Zobraziť recept 2 →</button>`:''}
-      ${m.drid3?`<button class="recipe-link" onclick="openRecipe('${m.drid3}')">📋 Zobraziť recept 3 →</button>`:''}
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:8px">
-        <input type="checkbox" ${t.meals.d?'checked':''} onchange="toggleMeal('d')" style="width:16px;height:16px;accent-color:var(--accent)"> Zjedené ✓
-      </label>
+      ${dBlock}
     </div>`;
 }
 
-function toggleMeal(w){const t=td();if(!t.meals)t.meals={};t.meals[w]=!t.meals[w];save();}
+function toggleMeal(w){const t=td();if(!t.meals)t.meals={};t.meals[w]=!t.meals[w];save();renderMeals();}
 
 function openRecipe(id){
   showScreen('recipes',document.querySelectorAll('.nav-btn')[3]);
@@ -2450,6 +2475,11 @@ function openRecipe(id){
   },100);
 }
 
+let collapsedTraffic={};
+function toggleTraffic(col){
+  collapsedTraffic[col]=!collapsedTraffic[col];
+  renderTraffic();
+}
 function renderTraffic(){
   ['green','orange','red'].forEach(col=>{
     const c=document.getElementById('traffic-'+col);c.innerHTML='';
@@ -2459,6 +2489,11 @@ function renderTraffic(){
         <div><div class="traffic-name">${item.n}</div>${item.r?`<div class="traffic-reason">${item.r}</div>`:''}</div>`;
       c.appendChild(d);
     });
+    const isCollapsed=!!collapsedTraffic[col];
+    const body=document.getElementById('traffic-'+col+'-body');
+    if(body)body.style.display=isCollapsed?'none':'block';
+    const countEl=document.getElementById('traffic-count-'+col);
+    if(countEl)countEl.innerHTML=`${TRAFFIC[col].length} <span style="display:inline-block;transition:transform .2s;transform:rotate(${isCollapsed?'-90deg':'0deg'})">⌄</span>`;
   });
 }
 
