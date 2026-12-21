@@ -1831,6 +1831,7 @@ function renderDailyChecklist(){
     const titleRaw=item.cup?cupShortTitle(item):item.label;
     const locTxt=(effTag==='praca')?'v práci':'';
     const detailParts=[];
+    if(massageBadge)detailParts.push(`<p>${massageBadge}</p>`);
     if(item.cup)detailParts.push(`<p><b>${item.dl} dl</b></p>`);
     if(subText)detailParts.push(`<p>${subText}</p>`);
     if(item.why)detailParts.push(`<p class="why">${item.why}</p>`);
