@@ -277,6 +277,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .plan-check svg{width:20px;height:20px}
 .plan-detail{padding-left:35px}
 .plan-sec{font-size:11px}
+.plan-ico{flex-shrink:0;width:18px;text-align:center;font-size:13px}
+.plan-detail{padding-left:61px}
 </style>
 </head>
 <body>
@@ -1846,7 +1848,7 @@ function renderDailyChecklist(){
       <div class="plan-head">
         <button class="plan-check" onclick="toggleDayItem(${i})" aria-label="${checked?'Zrušiť splnenie':'Označiť ako splnené'}">${mark}</button>
         <button class="plan-main" onclick="togglePlanDetail(${i},this)" aria-expanded="${isOpen}">
-          <span class="plan-txt"><span class="plan-t">${titleRaw}</span>${locTxt?`<span class="plan-loc">${locTxt}</span>`:''}</span>
+          <span class="plan-ico" aria-hidden="true">${item.icon}</span><span class="plan-txt"><span class="plan-t">${titleRaw}</span>${locTxt?`<span class="plan-loc">${locTxt}</span>`:''}</span>
           <span class="plan-time">${item.time}</span><span class="plan-chev" aria-hidden="true">›</span>
         </button>
       </div>
