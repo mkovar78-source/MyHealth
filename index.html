@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
+<script>/* medzifáza platí od 2. 1. 2027, dovtedy starý rozpis (stary.html) */
+if(new Date()<new Date(2027,0,2))location.replace('stary.html');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Martin Health</title>
@@ -1177,7 +1181,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <script>
 
-// Jedálniček 7. a 8. týždňa od mamy (mail 9. 7. 2026), od 28. 12. 2026 sa striedajú.
+// Jedálniček 7. a 8. týždňa od mamy (mail 9. 7. 2026), od 2. 1. 2027.
 // Gramáže a kalórie sú odhad (cieľ okolo 2 100 kcal), mamin plán ich pri jedlách neuvádza.
 const W7=[
   {day:"PO",b:"Jemný tvaroh (200g) s nakrájaným ovocím (jablko 75g, v lete nektarinka) a čučoriedkami (50g), makadamové orechy (45g)",bw:"Tvaroh dodá vápnik a bielkoviny s nízkym obsahom purínov.",bkcal:650,bbielk:28,bsachar:25,btuky:48,l:"Losos na bylinkách, zemiaky s petržlenovou vňaťou a maslom",lw:"Losos = Omega-3 pre cievy (Leiden).",lkcal:700,lbielk:38,lsachar:50,ltuky:37,d:"Omeleta (3 vajcia) na kokosovom oleji, knäckebrot (60g), uhorka (150g)",dw:"Vajcia sú bielkovina takmer bez purínov.",dkcal:550,dbielk:26,dsachar:44,dtuky:28,drid:"omeleta-uhorka",weekdayOnly:true},
@@ -1523,10 +1527,10 @@ function getCurrentTeaWeek(){
 }
 
 function getCurrentMealWeek(){
-  // T7 začal v pondelok 28. 12. 2026, potom sa T7 a T8 striedajú
-  const start=new Date('2026-12-28T00:00:00');const now=new Date();now.setHours(0,0,0,0);
+  // Víkend 2. – 3. 1. 2027 je z T8, T7 začína v pondelok 4. 1. 2027, potom sa striedajú
+  const start=new Date('2027-01-04T00:00:00');const now=new Date();now.setHours(0,0,0,0);
   const w=Math.floor(Math.round((now-start)/86400000)/7);
-  return w>=0&&w%2===1?8:7;
+  return w%2===0?7:8;
 }
 
 function getTeaSub(){
@@ -1654,7 +1658,7 @@ function getMassageSub(type){
 }
 function getWaterEmoji(){return '🫙';}
 
-const MEZI_START='2026-12-30'; // Medzifáza (protokol od mamy, 14. 12. 2026)
+const MEZI_START='2027-01-02'; // Medzifáza (protokol od mamy, 14. 12. 2026)
 const MEZI_MIN_DNI=62; // 2 mesiace
 const WATER_GOAL=33;
 const PLAN_VER='medzifaza-2';
