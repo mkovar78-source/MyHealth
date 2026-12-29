@@ -407,11 +407,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="info-box" style="margin-bottom:14px">
     <strong>Jedálenské okno: 09:00 – 18:00</strong><br>
     Pred 09:00 len voda a suplementy. Po 18:00 len voda. Možná čierna káva bez cukru a smotany.<br>
-    <strong>Denný limit: ~2 100 kcal</strong>
+    <strong>Cieľ: okolo 2 100 kcal denne.</strong> Gramáže a kalórie sú odhad.<br>Jedz čerstvé, uvarené jedlo si neodkladaj na ďalší deň (histamín).
   </div>
   <div class="week-tabs">
-    <button class="week-tab active" id="wt13" onclick="setWeek(13)">T13 — Alkalizácia</button>
-    <button class="week-tab" id="wt14" onclick="setWeek(14)">T14 — Minerály</button>
+    <button class="week-tab active" id="wt7" onclick="setWeek(7)">Týždeň 7</button>
+    <button class="week-tab" id="wt8" onclick="setWeek(8)">Týždeň 8</button>
   </div>
   <div class="day-tabs" id="day-tabs"></div>
   <div id="meal-content"></div>
@@ -585,8 +585,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <!-- NÁKUP -->
 <div class="screen" id="screen-shop">
   <div class="week-tabs">
-    <button class="week-tab active" id="swt13" onclick="setShopWeek(13)">T13 — Alkalizácia</button>
-    <button class="week-tab" id="swt14" onclick="setShopWeek(14)">T14 — Minerály</button>
+    <button class="week-tab active" id="swt7" onclick="setShopWeek(7)">Týždeň 7</button>
+    <button class="week-tab" id="swt8" onclick="setShopWeek(8)">Týždeň 8</button>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:12px">
     <button class="btn" style="flex:1;margin-top:0" onclick="checkAllShop()">Odškrtnúť všetko</button>
@@ -1177,58 +1177,69 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <script>
 
-// Stravovacie okno 09:30–17:30. Cieľ 2100 kcal/deň — chýbajúce kalórie doplniť sezónnym ovocím.
-// TÝŽDEŇ 13 — 14-dňový protokol pokračovanie, doplnenie minerálov a alkalizácia (od mamy) — rovnaký obsah ako bývalý T11
-const W13=[
-  {day:'PO',b:'Jogurt (200g), 1 banán (120g) a lieskovce (30g)',bw:'Banán dodá draslík pre tlak, lieskovce zdravé tuky.',bkcal:420,brid:'jogurt-banan-lieskovce',
-   l:'Pečené zemiaky s maslom a bylinkami (200g), morčacie soté (150g), zeleninový šalát',lw:'Morčacie = nízkopurínové mäso.',lkcal:680,weekdayOnly:true,
-   d:'Rýchly cuketový krém s vajíčkom**, domáce toasty*, 1 paradajka, tekvicové semiačka (15g)',dw:'Cuketa má jeden z najnižších oxalátov, vajíčko dodá čistý vápnik.',dkcal:560,drid:'cuketovy-krem-vajicko',drid2:'rychly-toast'},
-  {day:'UT',b:'1 vajíčko na tvrdo, kváskový chlieb alebo knäckebrot (40g) s Bryndzovo-avokádovou nátierkou**, 1 paprika (100g), makadamové orechy (30g)',bw:'Avokádo = draslík, bryndza = vápnik a sodík. Citrónová šťava v nátierke dvíha pH moču.',bkcal:660,brid:'bryndzovo-avokadova-natierka',
-   l:'Zemiakové pyré (200g), hydinová fašírka alebo mletý rezeň (150g), zeleninový šalát',lw:'Ľahko stráviteľný obed.',lkcal:700,weekdayOnly:true,
-   d:'Hustá zeleninová polievka (mrkva, hokaido tekvica, kokosové mlieko, makový olej — zmixovať), tekvicové semená (15g), 1 varené vajíčko, knäckebrot (40g)',dw:'Mrkva a hokaido = draslík, kokosové mlieko = nulové oxaláty.',dkcal:560,drid:'husta-zeleninova-polievka'},
-  {day:'ST',b:'Tvarohovo-jogurtová miska s pistáciami a čučoriedkami/malinami**',bw:'Oxalátový štít — vápnik z tvarohu a jogurtu naviaže oxaláty z pistácií.',bkcal:400,brid:'tvarohovo-jogurtova-miska-pistacie-cucoriedky',
-   l:'Kuracie rizoto (180g kura, 80g ryža suché), zeleninový šalát s dresingom z makového oleja, soli a byliniek',lw:'Rizoto = pomalé sacharidy.',lkcal:700,weekdayOnly:true,
-   d:'Pečený zubáč (alebo platesa) na masle s karfiolovo-zemiakovým pyré*, tekvicové semiačka (15g)',dw:'Biela ryba dodá draslík bez záťaže čriev, karfiol chráni obličky.',dkcal:560,drid:'zubac-pyre'},
-  {day:'ŠT',b:'1 vajce natvrdo, ricotta syr (60g), knäckebrot (40g), paradajka (100g), makadamové orechy (30g)',bw:'Vajce a ricotta = čisté nízkopurínové bielkoviny a vápnik.',bkcal:490,brid:'vajce-ricotta-paradajka-makadamy',
-   l:'Morčacie soté na šťave so zeleninou (180g), cestoviny prednostne ryžové (80g suché)',lw:'Nízkopurínové mäso s ryžovými cestovinami.',lkcal:680,weekdayOnly:true,
-   d:'Zásaditá bryndzová nátierka s pažítkou** na kváskovom chlebe, 1 paradajka, pistácie (20g)',dw:'Bryndza a tvaroh = vápnikový štít, ktorý naviaže oxaláty.',dkcal:500,drid:'zasadita-bryndzova-natierka-pazitka'},
-  {day:'PI',b:'1 rožok (60g) s maslom, 2 plátky dusenej šunky, čerstvé neúdené korbáčiky (60g), 1 paprika, lieskovce (30g)',bw:'Rýchle raňajky bez mlieka — dnes nie je pohár vody nahrádzaný.',bkcal:440,brid:'rozok-sunka-korbaciky-paprika',
-   l:'Dusená ryba na bylinkách a masle (zubáč/platesa/treska, 180g), varené zemiaky s maslom a posypané petržlenovou vňaťou (200g)',lw:'Biela ryba = draslík bez záťaže čriev.',lkcal:620,weekdayOnly:true,
-   d:'Ryžové penne s jemným brokolicovo-bazalkovým pestom* (100g), acidofilné mlieko (200ml), para orechy (2 ks)',dw:'Pesto bez orechov — brokolica dodá draslík.',dkcal:600,drid:'rizove-penne-pesto'},
-  {day:'SO',b:'Praženica na masle (3 vajcia), domáci toast*, uhorka (100g), makadamové orechy (30g)',bw:'Toast bez droždia = nekvasený, šetrný k HIT.',bkcal:520,brid:'rychly-toast',
-   l:'Kuracie stehná pečené (200g), ryža (80g suché), šalát Alkalizačné kombo*',lw:'Alkalizačné kombo = stopercentne bezpečná príloha.',lkcal:700,weekendOnly:true,lrid:'alkalizacne-kombo',
-   d:'Zapekaná zelenina s fetou a šalát Caprese**, pistácie (20g)',dw:'Feta a mozzarella = vápnikový štít proti oxalátom.',dkcal:560,drid:'zapekana-zelenina-feta-caprese'},
-  {day:'NE',b:'Cuketa plnená čerstvým rozdrveným feta syrom rozmiešaným s vajíčkom a nasekaným kôprom, makadamové orechy (30g)',bw:'Feta v plnke dodá vápnik, ktorý ochráni obličky.',bkcal:440,brid:'cuketa-plnena-feta-vajicko-kopor',
-   l:'Bravčová panenka (150g), grilovaná cuketa a zelenina s makovým olejom',lw:'⚠️ Bravčové = červené mäso, vyšší obsah purínov ako kuracie/morčacie — konzumuj s mierou.',lkcal:550,weekendOnly:true,lrid:'bravcova-panenka-grilovana-zelenina',
-   d:'Cuketa ako základ na pizzu** s obložením (šunka, syr, paradajky, kukurica), tekvicové semiačka (15g)',dw:'Cuketové cesto = alkalizačná alternatíva klasickej pizze.',dkcal:580,drid:'cuketova-pizza'}
+// Jedálniček 7. a 8. týždňa od mamy (mail 9. 7. 2026), od 28. 12. 2026 sa striedajú.
+// Gramáže a kalórie sú odhad (cieľ okolo 2 100 kcal), mamin plán ich pri jedlách neuvádza.
+const W7=[
+  {day:"PO",b:"Jemný tvaroh (200g) s nakrájaným ovocím (jablko 75g, v lete nektarinka) a čučoriedkami (50g), makadamové orechy (45g)",bw:"Tvaroh dodá vápnik a bielkoviny s nízkym obsahom purínov.",bkcal:650,bbielk:28,bsachar:25,btuky:48,l:"Losos na bylinkách, zemiaky s petržlenovou vňaťou a maslom",lw:"Losos = Omega-3 pre cievy (Leiden).",lkcal:700,lbielk:38,lsachar:50,ltuky:37,d:"Omeleta (3 vajcia) na kokosovom oleji, knäckebrot (60g), uhorka (150g)",dw:"Vajcia sú bielkovina takmer bez purínov.",dkcal:550,dbielk:26,dsachar:44,dtuky:28,drid:"omeleta-uhorka",weekdayOnly:true},
+  {day:"UT",b:"Cottage syr (150g) s tekvicovými semienkami (25g), 1 vajce natvrdo, knäckebrot (40g), paprika (100g)",bw:"Vápnik a bielkoviny bez purínov.",bkcal:530,bbielk:36,bsachar:38,btuky:25,l:"Morčacie soté na šťave alebo smotane, cestoviny",lw:"Nízkopurínové mäso. Cestoviny nie celozrnné.",lkcal:680,lbielk:42,lsachar:70,ltuky:23,d:"Pečené zemiaky v šupke (350g) s tekvicovým olejom a strúhanou mozzarellou (60g), listový šalát, uhorka, tekvicové semiačka (15g)",dw:"Zemiaky = draslík, mozzarella = vápnik.",dkcal:640,dbielk:23,dsachar:66,dtuky:31,drid:"pecene-zemiaky-mozzarella",weekdayOnly:true},
+  {day:"ST",b:"Biely jogurt (250g) s 1 banánom (120g), makadamové orechy (35g)",bw:"Jediný banán v týždni, dodá draslík.",bkcal:540,bbielk:14,bsachar:39,btuky:36,l:"Kuracie rizoto s olivovým olejom, zeleninový šalát s dresingom z makového oleja",lw:"Rizoto = pomalšie sacharidy.",lkcal:700,lbielk:42,lsachar:78,ltuky:22,d:"Ryžové penne (100g) s jemným brokolicovo-bazalkovým pestom, 2 dcl mlieka",dw:"Pesto bez orechov, brokolica dodá draslík.",dkcal:900,dbielk:30,dsachar:100,dtuky:43,drid:"rizove-penne-pesto",weekdayOnly:true},
+  {day:"ŠT",b:"1 vajce natvrdo, ricotta (100g), knäckebrot (50g), paprika (100g), tekvicové semiačka (25g)",bw:"Vajce a ricotta = bielkoviny s nízkym obsahom purínov.",bkcal:570,bbielk:28,bsachar:44,btuky:29,l:"Dusená ryba na bylinkách a masle (zubáč/pstruh), varené zemiaky s maslom a pažítkou",lw:"Biela ryba je ľahká na trávenie.",lkcal:620,lbielk:36,lsachar:48,ltuky:29,d:"Tekvicová omáčka s kokosovým mliekom a kôprom, 2 vajcia natvrdo, pistácie (25g)",dw:"Zahusťuj ryžovým škrobom, nie múkou.",dkcal:710,dbielk:24,dsachar:40,dtuky:50,drid:"tekvicova-omacka-kopor",weekdayOnly:true},
+  {day:"PI",b:"Biely jogurt (250g), ovocie (jablko 150g, v lete nektarinka a broskyňa), makadamové orechy (45g)",bw:"Ľahké raňajky s ovocím.",bkcal:570,bbielk:14,bsachar:31,btuky:43,l:"Morčacie prsia, ryža, zelenina pokvapkaná tekvicovým olejom",lw:"Ľahko stráviteľný obed.",lkcal:670,lbielk:43,lsachar:74,ltuky:20,d:"Omeleta z 2 vajec s podusenou cuketou, cibuľkou a paprikou na kokosovom oleji (ako lečo), knäckebrot (80g)",dw:"Cuketa má málo oxalátov.",dkcal:640,dbielk:24,dsachar:67,dtuky:28,drid:"omeleta-cuketa-leco",weekdayOnly:true},
+  {day:"SO",b:"Cottage syr (150g), 1 vajce, knäckebrot (50g) s makovým olejom, 1 paradajka, tekvicové semiačka (20g)",bw:"Makový olej len za studena.",bkcal:600,bbielk:36,bsachar:42,btuky:31,l:"Pečený zubáč na masle potretý cesnakom, karfiolovo-zemiakové pyré",lw:"Biela ryba a karfiol sú šetrné k obličkám.",lkcal:460,lbielk:34,lsachar:23,ltuky:25,lrid:"zubac-pyre",d:"Cestoviny (100g) s krémovou šampiňónovou omáčkou a teľacím mäsom, pistácie (25g)",dw:"Ricotta v omáčke dodá vápnik.",dkcal:870,dbielk:45,dsachar:81,dtuky:40,drid:"cestoviny-sampinony-telacie",weekendOnly:true},
+  {day:"NE",b:"1 vajce natvrdo pokvapkané makovým olejom, opekaný toast (100g) s ricottou (60g), 2 plátky dusenej šunky, uhorka",bw:"Toast bez droždia je šetrný pri histamínovej intolerancii.",bkcal:530,bbielk:27,bsachar:44,btuky:27,brid:"rychly-toast",l:"Pečené kuracie stehná (200g), ryža (80g suchá), šalát Alkalizačné kombo",lw:"Zeleninový šalát pomáha alkalizovať.",lkcal:870,lbielk:53,lsachar:64,ltuky:43,lrid:"alkalizacne-kombo",d:"Jemná karfiolovo-brokolicová krémová polievka, 1 vajce natvrdo, opekaný toast (80g)",dw:"Polovicu vody z varenia zlej, odíde s ňou časť oxalátov.",dkcal:580,dbielk:21,dsachar:48,dtuky:33,drid:"karfiol-brokolica-polievka",drid2:"rychly-toast",weekendOnly:true}
 ];
 
-// TÝŽDEŇ 14 — pokračovanie (od mamy) — rovnaký obsah ako bývalý T12
-const W14=[
-  {day:'PO',b:'Jogurt (200g), čučoriedky (60g), 1 broskyňa/nektarinka (75g), makadamové orechy (30g)',bw:'Čučoriedky s mierou — max 60-80g kvôli oxalátom.',bkcal:460,brid:'jogurt-cucoriedky-broskyna-makadamy',
-   l:'Kuracie prsia sóté na smotane alebo čínsky štýl (180g), ryžové cestoviny (80g suché)',lw:'Jednoduchý a rýchly obed.',lkcal:700,weekdayOnly:true,
-   d:'Zapekané zemiakové loďky plnené bryndzou, cuketou a kôprom**, pohár mlieka, para orechy (2 ks)',dw:'Zemiaky = draslík, bryndza a jogurt = vápnikový štít.',dkcal:620,drid:'zemiakove-lodky-bryndza-cuketa-kopor'},
-  {day:'UT',b:'1 rožok s maslom, syrom a šunkou, pohár mlieka (200ml, namiesto pohára vody č.4), mandle (20g)',bw:'Mandle jedz vždy spolu s mliečnym jedlom kvôli oxalátom.',bkcal:520,brid:'rozok-syr-sunka-mlieko-mandle',
-   l:'Pečené zemiaky (200g), morčacie prsia (150g), zelenina',lw:'Ľahko stráviteľný obed.',lkcal:650,weekdayOnly:true,
-   d:'Grilovaný syr Halloumi so salsou z bobúľ a byliniek**, pistácie (20g), šalát Alkalizačné kombo*',dw:'Halloumi = vysoký obsah vápnika, bobule dodajú antioxidanty.',dkcal:700,drid:'halloumi-salsa-bobule',drid2:'alkalizacne-kombo'},
-  {day:'ST',b:'Banánovo-mliečny shake (banán, mlieko 200ml) s 30g lieskovcov a žltým melónom (100g, namiesto pohára vody č.4)',bw:'Shake nahrádza jeden pohár vody v pitnom režime.',bkcal:480,brid:'bananovo-mliecny-shake-melon',
-   l:'Losos/ryba na masle a cesnaku (150g), varené zemiaky s maslom a posypané pažítkou (200g)',lw:'Losos = Omega-3 pre Leidenovu mutáciu.',lkcal:650,weekdayOnly:true,
-   d:'Krémové kuracie prsia na cukete a brokolici s preliatím z čerstvej Mozzarelly*, tekvicové semiačka (15g)',dw:'Brokolica dodá draslík, mozzarella masívnu dávku vápnika na naviazanie oxalátov.',dkcal:600,drid:'kura-cuketa-brokolica-mozzarella'},
-  {day:'ŠT',b:'Mozzarela syr (100g), 2 plátky šunky, knäckebrot (40g), paradajka (100g), pistácie (20g)',bw:'Mozzarella = vápnik bez laktózovej záťaže, pistácie jedz vždy s mliečnym.',bkcal:570,brid:'mozzarella-vajce-sunka-paradajka',
-   l:'Morčacie prsia (180g) a ryža (80g suché), zelenina',lw:'Ľahko stráviteľný obed.',lkcal:680,weekdayOnly:true,
-   d:'Ázijské ryžové rezance na cukete s kokosovým mliekom a makovým olejom*, 2 ks para orechov',dw:'Cuketa a kokosové mlieko majú nulový obsah oxalátov, vysoký obsah vody a draslíka.',dkcal:460,drid:'azijske-ryzove-rezance'},
-  {day:'PI',b:'Jogurt (200g), nektarinka a broskyňa (150g) alebo žltý melón, makadamové orechy (30g)',bw:'Ľahké raňajky s draslíkom z ovocia.',bkcal:460,brid:'jogurt-nektarinka-broskyna',
-   l:'Kuracie rizoto (180g kura, 80g ryža suché), zeleninový šalát',lw:'Rizoto = pomalé sacharidy.',lkcal:700,weekdayOnly:true,
-   d:'Jemná karfiolovo-brokolicová krémová polievka*, 1 vajce natvrdo, 1 rožok, tekvicové semiačka (15g)',dw:'Ľahká nízkohistamínová večera pred spaním.',dkcal:500,drid:'karfiol-brokolica-polievka'},
-  {day:'SO',b:'3 vajíčka (omeleta s dusenou šunkou), knäckebrot (40g), pohár mlieka (200ml, namiesto pohára vody č.4), mandle (30g)',bw:'Rýchle bielkoviny pred víkendovým dňom.',bkcal:540,brid:'omeleta-sunka-mlieko-mandle',
-   l:'🥗 Alkalizačná Quinoa s cukinou, čerstvým kuracím a mozzarellou**',lw:'Zvyšuje pH moču, chráni svaly a drží kyselinu močovú na uzde.',lkcal:700,weekendOnly:true,lrid:'alkalizacna-quinoa-kuracie-mozzarella',
-   d:'Lahodné ryžové cestoviny s bryndzou a dusenou šunkou**, pistácie (20g)',dw:'Bryndza a voda z cestovín vytvoria krémovú omáčku bez smotany.',dkcal:600,drid:'ryzove-cestoviny-bryndza-sunka'},
-  {day:'NE',b:'Cuketová nátierka** s domácim toastom*, posypaná drveným feta syrom, acidofilné mlieko (200ml), para orechy (2 ks)',bw:'Cuketa = nízke oxaláty, feta dodá vápnik.',bkcal:520,brid:'cuketova-natierka',brid2:'rychly-toast',
-   l:'Jemné teľacie (alebo morčacie) minútky s dusenou bielou kapustou a ryžou Basmati*',lw:'Teľacie = najviac vápnika spomedzi mäsa.',lkcal:620,weekendOnly:true,lrid:'telacie-minutky-kapusta-ryza',
-   d:'Treska na masle a bylinkách (180g)**, domáci toast*, Alkalizačné kombo*',dw:'Treska je veľmi chudá biela ryba — ideálna ľahká večera pred spaním.',dkcal:560,drid:'treska-maslo-bylinky',drid2:'rychly-toast',drid3:'alkalizacne-kombo'}
+const W8=[
+  {day:"PO",b:"Kefír (300ml), banán (120g), čučoriedky (50g), makadamové orechy (35g)",bw:"Jediný banán v týždni, dodá draslík.",bkcal:570,bbielk:14,bsachar:47,btuky:37,l:"Losos na masle a cesnaku, varené zemiaky s maslom a pažítkou",lw:"Losos = Omega-3 pre cievy (Leiden).",lkcal:700,lbielk:38,lsachar:50,ltuky:37,d:"Praženica (3 vajcia) na olivovom oleji, knäckebrot (50g) alebo toast, uhorka, pistácie (25g)",dw:"Rýchla večera takmer bez purínov.",dkcal:640,dbielk:30,dsachar:42,dtuky:37,weekdayOnly:true},
+  {day:"UT",b:"Mozzarella (100g), 1 vajce natvrdo, 2 plátky šunky, knäckebrot (50g), uhorka, paprika",bw:"Mozzarella dodá vápnik.",bkcal:600,bbielk:40,bsachar:43,btuky:27,brid:"mozzarella-vajce-sunka-paradajka",l:"Morčacie rizoto s olivovým olejom, zelenina",lw:"Nízkopurínové mäso.",lkcal:700,lbielk:42,lsachar:78,ltuky:22,d:"Pečená hokaido tekvica (350g) s bylinkami a cesnakom, posypaná mozzarellou (60g), knäckebrot (40g), 2 dcl mlieka",dw:"Tekvica = draslík. Makový olej pridaj až po upečení.",dkcal:650,dbielk:25,dsachar:61,dtuky:32,drid:"pecena-hokaido-mozzarella",weekdayOnly:true},
+  {day:"ST",b:"Biely jogurt (250g), ovocie (jablko 150g, v lete žltý melón), makadamové orechy (45g)",bw:"Ľahké raňajky s ovocím.",bkcal:550,bbielk:15,bsachar:27,btuky:43,l:"Kuracie prsia soté na smotane, cestoviny",lw:"Cestoviny nie celozrnné.",lkcal:700,lbielk:43,lsachar:68,ltuky:26,d:"Rýchly cuketový krém s vajíčkom, knäckebrot (60g), tekvicové semiačka (20g)",dw:"Cuketa má málo oxalátov.",dkcal:660,dbielk:24,dsachar:52,dtuky:39,drid:"cuketovy-krem-vajicko",weekdayOnly:true},
+  {day:"ŠT",b:"Cottage syr (150g), knäckebrot (60g), 2 plátky šunky, paradajka alebo paprika (150g), pokvapkať makovým olejom",bw:"Rýchle raňajky do práce.",bkcal:550,bbielk:34,bsachar:52,btuky:20,l:"Morčacie prsia, ryža, zelenina",lw:"Ľahko stráviteľný obed.",lkcal:670,lbielk:43,lsachar:74,ltuky:20,d:"Pečené zemiaky s rozmarínom (350g), chrumkavý kapustovo-uhorkový šalát s ricottou a makovým olejom, pistácie (25g)",dw:"Kapusta a ricotta dodajú vápnik.",dkcal:710,dbielk:20,dsachar:76,dtuky:35,drid:"kapustovo-uhorkovy-salat-ricotta",weekdayOnly:true},
+  {day:"PI",b:"Jemný tvaroh (200g), ovocie (jablko 150g, v lete nektarinka a broskyňa), hrsť makadamov (40g)",bw:"Tvaroh dodá vápnik a bielkoviny.",bkcal:620,bbielk:28,bsachar:26,btuky:44,l:"Kuracie stehno, zemiaková kaša, uhorky",lw:"Uhorky čerstvé, nie v octe.",lkcal:700,lbielk:40,lsachar:50,ltuky:36,d:"Cuketové placky (2 vajcia + strúhaná cuketa) na kokosovom oleji, pistácie (30g), 2 dcl mlieka",dw:"Bez múky, stačí lyžica ryžového škrobu.",dkcal:690,dbielk:29,dsachar:41,dtuky:46,drid:"cuketove-placky",weekdayOnly:true},
+  {day:"SO",b:"Pečená tekvicová kaša, makadamové orechy (20g)",bw:"Chutí sladko ako banán. Zjedz ju hneď čerstvú.",bkcal:750,bbielk:11,bsachar:44,btuky:60,brid:"pecena-tekvicova-kasa",l:"Jemné teľacie (alebo morčacie) minútky s dusenou bielou kapustou a ryžou Basmati",lw:"Teľacie a kapusta dodajú aj vápnik.",lkcal:620,lbielk:38,lsachar:68,ltuky:20,lrid:"telacie-minutky-kapusta-ryza",d:"Treska na masle a bylinkách (180g), opekaný toast (100g), Alkalizačné kombo",dw:"Treska je chudá biela ryba, ľahká na noc.",dkcal:730,dbielk:48,dsachar:40,dtuky:42,drid:"treska-maslo-bylinky",drid2:"rychly-toast",drid3:"alkalizacne-kombo",weekendOnly:true},
+  {day:"NE",b:"Dusená zelenina s 2 vajíčkami ako lečo, opekaný toast (80g), pistácie (20g)",bw:"Teplé raňajky so zeleninou.",bkcal:620,bbielk:25,bsachar:50,btuky:35,brid:"leco-vajicka",brid2:"rychly-toast",l:"Krémové kuracie prsia na cukete a brokolici s mozzarellou, ryža (60g suchá)",lw:"Mozzarella dodá veľa vápnika.",lkcal:660,lbielk:52,lsachar:54,ltuky:25,lrid:"kura-cuketa-brokolica-mozzarella",d:"Ázijské ryžové rezance na cukete s kokosovým mliekom a makovým olejom, jablko",dw:"Cuketa a kokosové mlieko majú málo oxalátov.",dkcal:830,dbielk:10,dsachar:109,dtuky:38,drid:"azijske-ryzove-rezance",weekendOnly:true}
 ];
 
 const RECIPES=[
+{id:"omeleta-uhorka",name:"Omeleta s knäckebrotom a uhorkou",type:"d",time:"10 min",kcal:470,
+   ingredients:[{n:"Vajcia",a:"3 ks"},{n:"Kokosový olej",a:"1 lyžica"},{n:"Knäckebrot",a:"60g"},{n:"Uhorka",a:"150g"},{n:"Soľ",a:"štipka"}],
+   steps:["Vajcia rozšľahaj so soľou.","Na kokosovom oleji opeč omeletu na miernom ohni z oboch strán.","Podávaj s ošúpanou uhorkou a knäckebrotom."],
+   tip:"Uhorku ošúp, šupka obsahuje salicyláty."},
+{id:"pecene-zemiaky-mozzarella",name:"Pečené zemiaky s tekvicovým olejom a mozzarellou",type:"d",time:"45 min",kcal:650,
+   ingredients:[{n:"Zemiaky",a:"350g"},{n:"Tekvicový olej",a:"1 lyžica"},{n:"Mozzarella strúhaná",a:"60g"},{n:"Listový šalát, uhorka",a:"podľa chuti"},{n:"Tekvicové semiačka",a:"15g"}],
+   steps:["Zemiaky umy a upeč v šupke pri 200 °C asi 40 minút.","Rozpoľ ich, pokvapkaj tekvicovým olejom a posyp mozzarellou.","Podávaj so šalátom, uhorkou a semienkami."],
+   tip:"Šupku nejedz."},
+{id:"tekvicova-omacka-kopor",name:"Tekvicová omáčka s kokosovým mliekom a kôprom",type:"d",time:"25 min",kcal:670,
+   ingredients:[{n:"Tekvica",a:"300g"},{n:"Husté kokosové mlieko alebo smotana",a:"150ml"},{n:"Ryžový škrob",a:"1 lyžica"},{n:"Čerstvý kôpor",a:"hrsť"},{n:"Vajcia natvrdo",a:"2 ks"},{n:"Soľ",a:"štipka"}],
+   steps:["Tekvicu nakrájaj alebo nastrúhaj a podus s trochou vody domäkka.","Pridaj kokosové mlieko a škrob rozmiešaný v studenej vode, krátko povar.","Vmiešaj kôpor, osoľ a podávaj s vajcami natvrdo."],
+   tip:"Zahusťuj ryžovým alebo zemiakovým škrobom, nie múkou."},
+{id:"omeleta-cuketa-leco",name:"Omeleta s cuketou, cibuľkou a paprikou",type:"d",time:"20 min",kcal:560,
+   ingredients:[{n:"Vajcia",a:"2 ks"},{n:"Cuketa",a:"200g"},{n:"Cibuľa",a:"50g"},{n:"Paprika",a:"100g"},{n:"Kokosový olej",a:"1 lyžica"},{n:"Knäckebrot",a:"80g"}],
+   steps:["Na kokosovom oleji podus cibuľku, papriku a nastrúhanú cuketu.","Prilej rozšľahané vajcia, osoľ a nechaj stuhnúť.","Podávaj s knäckebrotom."],
+   tip:"Cuketu ošúp, v šupke je najviac oxalátov."},
+{id:"cestoviny-sampinony-telacie",name:"Cestoviny s krémovou šampiňónovou omáčkou a teľacím",type:"d",time:"25 min",kcal:760,
+   ingredients:[{n:"Cestoviny",a:"100g"},{n:"Teľacie (alebo kuracie) mäso",a:"100g"},{n:"Šampiňóny",a:"80g"},{n:"Ricotta",a:"50g"},{n:"Kokosové mlieko alebo smotana",a:"3 lyžice"},{n:"Olivový olej, soľ, rasca",a:"podľa chuti"}],
+   steps:["Cestoviny uvar al dente a sceď.","Na oleji sprudka restuj mäso so šampiňónmi, soľou a rascou 8 – 10 minút.","Odstav z ohňa, vmiešaj ricottu a kokosové mlieko.","Premiešaj s cestovinami a hneď podávaj."],
+   tip:"Rýchle restovanie obmedzuje tvorbu histamínu."},
+{id:"pecena-tekvicova-kasa",name:"Pečená tekvicová kaša",type:"b",time:"35 min",kcal:700,
+   ingredients:[{n:"Tekvica maslová alebo hokaido",a:"150g"},{n:"Sladké jablko",a:"1 ks"},{n:"Kokosové mlieko (alebo čerstvé mlieko)",a:"150ml"},{n:"Ricotta alebo jemný tvaroh",a:"50g"},{n:"Makový olej",a:"1 lyžica"},{n:"Ryžový sirup",a:"1 – 2 čl"}],
+   steps:["Kocky tekvice a jablka peč na papieri pri 180 °C 20 – 25 minút domäkka.","Rozmixuj ich s mliekom a sirupom na hladkú kašu.","Do teplej kaše vmiešaj ricottu a pokvapkaj makovým olejom."],
+   tip:"Zjedz hneď, na druhý deň v nej stúpa histamín."},
+{id:"pecena-hokaido-mozzarella",name:"Pečená hokaido tekvica s mozzarellou",type:"d",time:"35 min",kcal:650,
+   ingredients:[{n:"Tekvica hokaido",a:"350g"},{n:"Mozzarella strúhaná",a:"60g"},{n:"Makový olej",a:"1 lyžica"},{n:"Cesnak, bylinky, soľ",a:"podľa chuti"},{n:"Knäckebrot",a:"40g"}],
+   steps:["Tekvicu nakrájaj, osoľ a peč pri 190 °C asi 25 minút.","Makový olej zmiešaj s cesnakom a bylinkami.","Upečenú tekvicu olejom pokvapkaj a posyp mozzarellou."],
+   tip:"Makový olej pridaj až po upečení, nesmie sa zohrievať."},
+{id:"kapustovo-uhorkovy-salat-ricotta",name:"Chrumkavý kapustovo-uhorkový šalát s ricottou",type:"d",time:"10 min",kcal:220,
+   ingredients:[{n:"Čínska alebo biela kapusta",a:"150g"},{n:"Uhorka (ošúpaná)",a:"½ ks"},{n:"Ricotta alebo cottage",a:"50g"},{n:"Makový olej",a:"1 lyžica"},{n:"Soľ",a:"štipka"}],
+   steps:["Kapustu nakrájaj na tenké prúžky, uhorku na kocky.","Osoľ a rukou premiešaj, aby kapusta zmäkla.","Pridaj ricottu a tesne pred jedlom pokvapkaj makovým olejom."],
+   tip:"Bez octu, stačí soľ a olej, prípadne citrón."},
+{id:"cuketove-placky",name:"Cuketové placky",type:"d",time:"20 min",kcal:670,
+   ingredients:[{n:"Cuketa",a:"300g"},{n:"Vajcia",a:"2 ks"},{n:"Ryžový škrob",a:"2 lyžice"},{n:"Kokosový olej",a:"1 lyžica"},{n:"Soľ",a:"štipka"}],
+   steps:["Cuketu ošúp, nastrúhaj, osoľ a vyžmýkaj.","Premiešaj s vajcami a škrobom.","Na kokosovom oleji opeč malé placky z oboch strán."],
+   tip:"Podávaj s pistáciami a pohárom mlieka."},
+{id:"leco-vajicka",name:"Dusená zelenina s vajíčkami (ako lečo)",type:"b",time:"20 min",kcal:590,
+   ingredients:[{n:"Cuketa",a:"150g"},{n:"Paprika",a:"150g"},{n:"Cibuľa",a:"50g"},{n:"Vajcia",a:"2 ks"},{n:"Olivový olej",a:"1 lyžica"},{n:"Soľ",a:"štipka"}],
+   steps:["Na oleji podus cibuľku, papriku a cuketu domäkka.","Prilej rozšľahané vajcia a miešaj, kým stuhnú.","Podávaj s opekaným toastom a pistáciami."],
+   tip:"Toast si upeč deň vopred, ráno ho len opeč."},
 {id:'jogurt-nektarinka-broskyna',name:'Jogurt s nektarinkou a broskyňou',type:'b',time:'5 min',kcal:460,
    ingredients:[{n:'Jogurt bezlaktózový',a:'200g'},{n:'Nektarinka',a:'75g'},{n:'Broskyňa',a:'75g'},{n:'Makadamové orechy',a:'30g'}],
    steps:['Ovocie nakrájaj na kúsky.','Jogurt daj do misky, pridaj ovocie.','Posyp makadamami.'],
@@ -1512,13 +1523,10 @@ function getCurrentTeaWeek(){
 }
 
 function getCurrentMealWeek(){
-  // Štart T13: 31.08.2026 — rotácia T13-T14-T13-T14...
-  const start=new Date('2026-08-31');
-  const now=new Date();
-  const diffDays=Math.floor((now-start)/(1000*60*60*24));
-  if(diffDays<0) return 13; // pred štartom = defaultne T13
-  const idx=Math.floor(diffDays/7)%2;
-  return idx===0?13:14;
+  // T7 začal v pondelok 28. 12. 2026, potom sa T7 a T8 striedajú
+  const start=new Date('2026-12-28T00:00:00');const now=new Date();now.setHours(0,0,0,0);
+  const w=Math.floor(Math.round((now-start)/86400000)/7);
+  return w>=0&&w%2===1?8:7;
 }
 
 function getTeaSub(){
@@ -1939,131 +1947,124 @@ const SUPPL=[
 ];
 
 
-// SHOP13/SHOP14 — pokračovanie 14-dňového protokolu (od mamy) — rovnaký obsah ako bývalý SHOP11
-const SHOP13={
-  '🥦 Zelenina & ovocie':[
-    {n:'Cuketa',o:'~900g — PO,SO,NE (raňajky/obed/večera, viackrát)'},
-    {n:'Banán',o:'120g — PO raňajky'},
-    {n:'Avokádo',o:'1 ks — UT raňajky'},
-    {n:'Paprika',o:'~300g — UT,PI raňajky, NE obed'},
-    {n:'Paradajka',o:'~300g — PO,ŠT,NE večera, ŠT raňajky'},
-    {n:'Mrkva',o:'150g — UT večera'},
-    {n:'Hokaido tekvica',o:'150g — UT večera'},
-    {n:'Čučoriedky alebo maliny',o:'50g — ST raňajky. S mierou!'},
-    {n:'Karfiol',o:'150g — ST večera'},
-    {n:'Zemiaky',o:'50g — ST večera'},
-    {n:'Šalátová uhorka',o:'100g — SO raňajky'},
-    {n:'Kukurica',o:'30g — NE večera'},
-    {n:'Čerstvá bazalka',o:'2× hrsť — PI,SO večera'},
-    {n:'Kôpor čerstvý',o:'zväzok — NE raňajky'},
-    {n:'Pažítka čerstvá',o:'zväzok — ŠT večera'}
+// Nákup k jedálničku: raňajky, večere a víkendové obedy
+const SHOP7={
+  "🥦 Zelenina & ovocie":[
+    {n:"Jablko (v lete nektarinka alebo broskyňa)",o:"~220g — PO, PI"},
+    {n:"Čučoriedky (v zime mrazené)",o:"~50g — PO"},
+    {n:"Šalátová uhorka",o:"~350g — PO, UT, NE"},
+    {n:"Paprika",o:"~300g — UT, ŠT, PI"},
+    {n:"Zemiaky",o:"~450g — UT, SO"},
+    {n:"Listový šalát",o:"~60g — UT"},
+    {n:"Banán",o:"~120g — ST"},
+    {n:"Brokolica",o:"~250g — ST, NE"},
+    {n:"Tekvica hokaido alebo maslová",o:"~300g — ŠT"},
+    {n:"Cuketa",o:"~200g — PI"},
+    {n:"Cibuľa",o:"~50g — PI"},
+    {n:"Paradajka",o:"~100g — SO"},
+    {n:"Karfiol",o:"~300g — SO, NE"},
+    {n:"Šampiňóny",o:"~80g — SO"},
+    {n:"Polníček, rukola, žerucha",o:"80g × 1 — NE"},
+    {n:"Petržlenový koreň",o:"~60g — NE"},
+    {n:"Čerstvé bylinky: petržlenová vňať, kôpor, bazalka",o:"podľa potreby"}
   ],
-  '🥩 Mäso & ryby':[
-    {n:'Zubáč filet (alebo platesa)',o:'150g — ST večera'},
-    {n:'Dusená ryba (zubáč/platesa/treska)',o:'180g — PI obed'},
-    {n:'Dusená šunka',o:'~4 plátky — PI raňajky, NE večera'},
-    {n:'Kuracie stehná',o:'200g — SO obed'},
-    {n:'Bravčová panenka',o:'150g — NE obed'},
-    {n:'Morčacie mäso',o:'~330g — PO,ŠT obed'},
-    {n:'Kuracie mäso (na rizoto)',o:'180g — ST obed'}
+  "🥩 Mäso & ryby":[
+    {n:"Zubáč filet",o:"~150g — SO"},
+    {n:"Teľacie mäso (alebo morčacie)",o:"~100g — SO"},
+    {n:"Dusená šunka",o:"~50g — NE"},
+    {n:"Kuracie stehná",o:"~200g — NE"}
   ],
-  '🧀 Mliečne & vajcia':[
-    {n:'Biely jogurt bezlaktózový',o:'~300g — PO,ST raňajky'},
-    {n:'Čerstvá bryndza',o:'~200g — UT raňajky, ŠT večera'},
-    {n:'Ricotta syr',o:'60g — ŠT raňajky'},
-    {n:'Tvaroh jemný',o:'~225g — PO,ŠT večera, ST raňajky'},
-    {n:'Feta syr čerstvý',o:'~180g — SO večera, NE raňajky'},
-    {n:'Mozzarella (guľôčky/v náleve)',o:'~100g — SO,PI večera'},
-    {n:'Vajcia',o:'~9 ks — počas týždňa raňajky/večere'},
-    {n:'Maslo',o:'doplniť — priebežne'},
-    {n:'Mlieko/smotana',o:'doplniť — PO,UT,ST,SO,NE (viackrát)'},
-    {n:'Acidofilné mlieko',o:'200ml — PI večera'}
+  "🧀 Mliečne & vajcia":[
+    {n:"Tvaroh jemný",o:"~200g — PO"},
+    {n:"Vajcia",o:"12 ks — PO, UT, ŠT, PI, SO, NE"},
+    {n:"Cottage syr",o:"~300g — UT, SO"},
+    {n:"Mozzarella v náleve",o:"~140g — UT, ST, NE"},
+    {n:"Biely jogurt",o:"~500g — ST, PI"},
+    {n:"Smotana na varenie (alebo kokosová)",o:"~200g — ST, NE"},
+    {n:"Mlieko",o:"~230g — ST, SO"},
+    {n:"Ricotta",o:"~210g — ŠT, SO, NE"},
+    {n:"Kokosové mlieko",o:"~200g — ŠT, SO"},
+    {n:"Maslo",o:"~30g — SO, NE"}
   ],
-  '🌾 Obilniny & prílohy':[
-    {n:'Kváskový chlieb / knäckebrot',o:'~120g — UT,ŠT raňajky, ŠT večera'},
-    {n:'Ryžová múka',o:'~300g — PO,SO toast (dve dávky)'},
-    {n:'Pšeničná múka',o:'~100g — PO,SO toast'},
-    {n:'Vínny kameň (prášok do pečiva)',o:'1 balenie — PO,SO toast'},
-    {n:'Ryža',o:'~160g suché — ST obed, SO obed'},
-    {n:'Ryžové penne',o:'100g — PI večera'},
-    {n:'Zemiaky (príloha)',o:'200g — PO obed'},
-    {n:'Cestoviny prednostne ryžové',o:'80g — ŠT obed'},
-    {n:'Rožok',o:'1 ks — PI raňajky'}
+  "🌾 Obilniny & prílohy":[
+    {n:"Knäckebrot",o:"~280g — PO, UT, ŠT, PI, SO"},
+    {n:"Ryžové penne",o:"~100g — ST"},
+    {n:"Ryžový škrob",o:"~10g — ŠT"},
+    {n:"Cestoviny (nie celozrnné)",o:"~100g — SO"},
+    {n:"Domáci toast bez droždia (recept)",o:"~180g — NE"},
+    {n:"Ryža Basmati",o:"~80g — NE"}
   ],
-  '🫒 Oleje & orechy':[
-    {n:'Olivový olej panenský',o:'doplniť — priebežne'},
-    {n:'Makový olej',o:'doplniť — UT,NE'},
-    {n:'Lieskovce',o:'~90g — PO,PI raňajky, NE raňajky'},
-    {n:'Makadamové orechy',o:'~90g — ŠT,SO,NE raňajky'},
-    {n:'Pistácie',o:'~55g — ST,ŠT,SO večera'},
-    {n:'Tekvicové semiačka',o:'~60g — PO,UT,ST,NE večera'}
+  "🫒 Oleje & orechy":[
+    {n:"Makadamové orechy",o:"~120g — PO, ST, PI"},
+    {n:"Kokosový olej",o:"podľa potreby — PO, PI"},
+    {n:"Tekvicové semiačka",o:"~100g — UT, ŠT, SO, NE"},
+    {n:"Tekvicový olej",o:"podľa potreby — UT"},
+    {n:"Olivový olej",o:"podľa potreby — ST, SO, NE"},
+    {n:"Pistácie",o:"~50g — ŠT, SO"},
+    {n:"Makový olej",o:"podľa potreby — SO, NE"}
   ]
 };
 
-const SHOP14={
-  '🥦 Zelenina & ovocie':[
-    {n:'Zemiaky',o:'2 ks (~250g) — PO večera'},
-    {n:'Cuketa',o:'~470g — PO,UT,ST,SO'},
-    {n:'Broskyňa alebo nektarinka',o:'~150g — PO,PI raňajky'},
-    {n:'Čučoriedky alebo maliny',o:'~120g — PO raňajky, UT večera (salsa)'},
-    {n:'Žltý melón',o:'100g — ST raňajky'},
-    {n:'Banán',o:'120g — ST raňajky'},
-    {n:'Paradajka',o:'~100g — ŠT raňajky'},
-    {n:'Mrkva',o:'1 ks — ŠT večera'},
-    {n:'Karfiol',o:'150g — PI večera'},
-    {n:'Brokolica',o:'~200g — ST,PI večera'},
-    {n:'Petržlenový koreň',o:'1 ks — PI večera'},
-    {n:'Polníček, rukola, žerucha',o:'80g — UT večera (alkalizačné kombo)'},
-    {n:'Cesnak',o:'~2 strúčiky — PO,SO večera'},
-    {n:'Kôpor / pažítka čerstvá',o:'zväzok — PO,SO večera'},
-    {n:'Biela hlávková kapusta',o:'150g — NE obed'},
-    {n:'Čerstvé bylinky (mäta/bazalka, kôpor/petržlen)',o:'zväzok — UT,NE večera'}
+const SHOP8={
+  "🥦 Zelenina & ovocie":[
+    {n:"Banán",o:"~120g — PO"},
+    {n:"Čučoriedky (v zime mrazené)",o:"~50g — PO"},
+    {n:"Šalátová uhorka",o:"~400g — PO, UT, ŠT"},
+    {n:"Paprika",o:"~400g — UT, ŠT, NE"},
+    {n:"Tekvica hokaido alebo maslová",o:"~500g — UT, SO"},
+    {n:"Jablko (v lete žltý melón)",o:"~150g — ST"},
+    {n:"Cuketa",o:"~900g — ST, PI, NE"},
+    {n:"Zemiaky",o:"~350g — ŠT"},
+    {n:"Biela alebo čínska kapusta",o:"~300g — ŠT, SO"},
+    {n:"Jablko (v lete nektarinka alebo broskyňa)",o:"~150g — PI"},
+    {n:"Jablko",o:"~300g — SO, NE"},
+    {n:"Polníček, rukola, žerucha",o:"80g × 1 — SO"},
+    {n:"Cibuľa",o:"~50g — NE"},
+    {n:"Brokolica",o:"~100g — NE"},
+    {n:"Mrkva",o:"~80g — NE"},
+    {n:"Čerstvé bylinky: rozmarín, petržlen, cesnak",o:"podľa potreby"}
   ],
-  '🥩 Mäso & ryby':[
-    {n:'Dusená šunka',o:'~6 plátkov — UT,ŠT raňajky, SO raňajky'},
-    {n:'Kuracie prsia čerstvé',o:'~300g — ST večera, SO obed'},
-    {n:'Teľacie (alebo morčacie) mäso',o:'~150g — NE obed'},
-    {n:'Treska filet',o:'180g — NE večera'}
+  "🥩 Mäso & ryby":[
+    {n:"Dusená šunka",o:"~100g — UT, ŠT"},
+    {n:"Teľacie mäso (alebo morčacie)",o:"~150g — SO"},
+    {n:"Treska filet",o:"~180g — SO"},
+    {n:"Kuracie prsia",o:"~150g — NE"}
   ],
-  '🧀 Mliečne & vajcia':[
-    {n:'Jogurt bezlaktózový',o:'~400g — PO,PI raňajky'},
-    {n:'Čerstvá bryndza',o:'~140g — PO,SO večera'},
-    {n:'Syr (napr. gouda)',o:'40g — UT raňajky'},
-    {n:'Mozzarella (strúhaná/v náleve/guľôčky)',o:'~220g — UT,ST,SO'},
-    {n:'Halloumi syr',o:'100g — UT večera'},
-    {n:'Feta syr čerstvý',o:'~80g — NE raňajky'},
-    {n:'Acidofilné mlieko',o:'200ml — NE raňajky (biele, neochutené)'},
-    {n:'Vajcia',o:'~5 ks — PI,SO,NE'},
-    {n:'Maslo',o:'doplniť — priebežne'},
-    {n:'Mlieko',o:'~7dcl — PO,UT,ST,SO raňajky + toast dávka'},
-    {n:'Mandle',o:'~50g — UT,SO raňajky'},
-    {n:'Smotana na varenie/kokosová',o:'doplniť — PI večera'}
+  "🧀 Mliečne & vajcia":[
+    {n:"Kefír",o:"~300g — PO"},
+    {n:"Vajcia",o:"9 ks — PO, UT, ST, PI, NE"},
+    {n:"Mozzarella v náleve",o:"~240g — UT, SO, NE"},
+    {n:"Mlieko",o:"~400g — UT, PI"},
+    {n:"Biely jogurt",o:"~250g — ST"},
+    {n:"Smotana na varenie (alebo kokosová)",o:"~100g — ST"},
+    {n:"Cottage syr",o:"~150g — ŠT"},
+    {n:"Ricotta",o:"~100g — ŠT, SO"},
+    {n:"Tvaroh jemný",o:"~200g — PI"},
+    {n:"Kokosové mlieko",o:"~250g — SO, NE"},
+    {n:"Maslo",o:"~20g — SO"}
   ],
-  '🌾 Obilniny & prílohy':[
-    {n:'Rožok',o:'1 ks — UT raňajky, PI večera'},
-    {n:'Knäckebrot (bez kvasníc)',o:'~120g — ŠT raňajky, PI večera'},
-    {n:'Ryžová múka',o:'~150g — NE toast'},
-    {n:'Pšeničná múka',o:'~50g — NE toast'},
-    {n:'Vínny kameň (prášok do pečiva)',o:'1 balenie — NE toast'},
-    {n:'Ryžové rezance (pho)',o:'100g — ŠT večera'},
-    {n:'Ryžové cestoviny',o:'100g — SO večera'},
-    {n:'Ryža Basmati',o:'60g — NE obed'},
-    {n:'Quinoa',o:'60g — SO obed'}
+  "🌾 Obilniny & prílohy":[
+    {n:"Knäckebrot",o:"~260g — PO, UT, ST, ŠT"},
+    {n:"Ryžový škrob",o:"~20g — PI"},
+    {n:"Ryžový sirup",o:"~10g — SO"},
+    {n:"Ryža Basmati",o:"~140g — SO, NE"},
+    {n:"Domáci toast bez droždia (recept)",o:"~180g — SO, NE"},
+    {n:"Ryžové rezance (pho)",o:"~100g — NE"}
   ],
-  '🫒 Oleje & orechy':[
-    {n:'Olivový olej panenský',o:'doplniť — priebežne'},
-    {n:'Makový olej',o:'doplniť — UT,ŠT,SO'},
-    {n:'Lieskovce',o:'30g — ST raňajky'},
-    {n:'Makadamové orechy',o:'30g — PO raňajky'},
-    {n:'Pistácie',o:'~60g — UT,ŠT,SO'},
-    {n:'Para orechy',o:'~4 ks — PO,ŠT'}
+  "🫒 Oleje & orechy":[
+    {n:"Makadamové orechy",o:"~140g — PO, ST, PI, SO"},
+    {n:"Olivový olej",o:"podľa potreby — PO, ST, ŠT, SO, NE"},
+    {n:"Pistácie",o:"~100g — PO, ŠT, PI, NE"},
+    {n:"Makový olej",o:"podľa potreby — UT, ŠT, SO, NE"},
+    {n:"Tekvicové semiačka",o:"~40g — ST, SO"},
+    {n:"Kokosový olej",o:"podľa potreby — PI"}
   ]
 };
 
 let st=JSON.parse(localStorage.getItem('mh4')||'{}');
 if(!st.weight||st.weight.length===0){st.weight=[{v:85,d:'10. 5. 2026',start:true}];save();}
 else if(!st.weight.find(w=>w.start)){st.weight.unshift({v:85,d:'10. 5. 2026',start:true});save();}
-let cw=13,cd=0,csw=13,recipeFilter='all',recipeSearch='';
+let cw=7,cd=0,csw=7,recipeFilter='all',recipeSearch='';
 
 function toggleInduction(){
   const t=document.getElementById('induction-table');
@@ -2509,8 +2510,8 @@ function renderSuppl(){
 }
 
 function syncWeekTabUI(w){
-  ['wt13','wt14'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='wt'+w); });
-  ['swt13','swt14'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='swt'+w); });
+  ['wt7','wt8'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='wt'+w); });
+  ['swt7','swt8'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='swt'+w); });
 }
 function setWeek(w){
   cw=w;cd=0;
@@ -2518,7 +2519,7 @@ function setWeek(w){
   renderDayTabs();renderMeals();
 }
 
-function getWeekData(w){return w===13?W13:w===14?W14:null;}
+function getWeekData(w){return w===7?W7:w===8?W8:null;}
 function renderDayTabs(){
   const c=document.getElementById('day-tabs');
   c.style.display='';
@@ -3005,10 +3006,10 @@ function updateKPIs(){
 
 function setShopWeek(w){
   csw=w;
-  ['swt13','swt14'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='swt'+w); });
+  ['swt7','swt8'].forEach((id)=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active',el.id==='swt'+w); });
   renderShopList();
 }
-function getShopData(w){return w===13?SHOP13:w===14?SHOP14:null;}
+function getShopData(w){return w===7?SHOP7:w===8?SHOP8:null;}
 
 function renderShopList(){
   const data=getShopData(csw);const key='shop_w'+csw;
